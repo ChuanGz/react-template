@@ -57,12 +57,12 @@ clearly distinguishes supported migration guidance from unsupported automation.
 
 ## Measures
 
-| Measure | Target |
-|---|---|
-| Documented package-manager paths passing end to end | 100% |
-| Released-artifact generation profiles | 3 of 3 pass |
-| Clean-room adoption flows | 2 of 2 complete |
-| Disabled-capability residue | 0 |
+| Measure                                             | Target          |
+| --------------------------------------------------- | --------------- |
+| Documented package-manager paths passing end to end | 100%            |
+| Released-artifact generation profiles               | 3 of 3 pass     |
+| Clean-room adoption flows                           | 2 of 2 complete |
+| Disabled-capability residue                         | 0               |
 
 ## Non-goals
 
