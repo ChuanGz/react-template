@@ -130,3 +130,8 @@ empty directory and review the resulting diff.
 ## License
 
 Licensed under the [MIT License](LICENSE).
+
+## Quality Gates & Related Templates
+
+- Includes automated build, accessibility, bundle budget, dependency, and container checks in `.github/`.
+- Backend counterpart: [.NET Service Template](https://github.com/ChuanGz/dotnet-template).
