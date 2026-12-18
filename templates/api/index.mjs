@@ -24,7 +24,7 @@ export function addApiCapabilityFiles(files, o) {
   if (o.envValidation)
     files.set(
       'src/lib/env.ts',
-      "import { z } from 'zod'\nconst schema=z.object({VITE_API_URL:z.string().url().optional()})\nexport const env=schema.parse(import.meta.env)\n",
+      "import { object, optional, url } from 'zod/mini'\nconst schema=object({VITE_API_URL:optional(url())})\nexport const env=schema.parse(import.meta.env)\n",
     )
   if (o.apiModels)
     files.set(
