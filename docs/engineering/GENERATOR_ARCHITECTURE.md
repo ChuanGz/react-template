@@ -9,18 +9,18 @@ conflict errors form the compatibility contract.
 
 The pipeline has four stages:
 
-1. `generator/options.mjs` parses only `--option=value` syntax and rejects
+1. `generator/options.ts` parses only `--option=value` syntax and rejects
    malformed or duplicate flags.
-2. `generator/validator.mjs` normalizes legacy input, validates every option,
+2. `generator/validator.ts` normalizes legacy input, validates every option,
    applies the documented shadcn implication, and rejects incompatible
-   combinations.
-3. `generator/capabilities/index.mjs` provides the ordered capability registry.
-   `generator/index.mjs` composes that registry with a deterministic in-memory
-   file map from `templates/`. `generator/package-json.mjs` composes package
+   combinations with runtime type-narrowing guards.
+3. `generator/capabilities/index.ts` provides the ordered capability registry.
+   `generator/index.ts` composes that registry with a deterministic in-memory
+   file map from `templates/`. `generator/package-json.ts` composes package
    ownership from the same capability boundaries.
-4. `generator/writer.mjs` performs directory creation and file writes.
+4. `generator/writer.ts` performs directory creation and file writes.
 
-`generator/index.mjs` is the orchestration boundary. Compatibility re-exports
+`generator/index.ts` is the orchestration boundary. Compatibility re-exports
 under `scripts/` and `src/` preserve the existing `generate(target, input)`,
 option, parser, writer, and dependency-planner imports. New implementation code
 must not be added to those wrappers.
@@ -28,11 +28,12 @@ must not be added to those wrappers.
 ```text
 generator/                  orchestration, validation, and capability selection
 ├── capabilities/           ordered registry and independent selection boundaries
-├── index.mjs               orchestration and deterministic file-plan composition
-├── options.mjs             CLI option parsing
-├── package-json.mjs        dependency ownership and package plan
-├── validator.mjs           defaults, implications, and conflicts
-└── writer.mjs              filesystem boundary
+├── index.ts                orchestration and deterministic file-plan composition
+├── options.ts              CLI option parsing
+├── package-json.ts         dependency ownership and package plan
+├── types.ts                shared file-plan, dependency-plan, and capability types
+├── validator.ts            defaults, type guards, implications, and conflicts
+└── writer.ts               filesystem boundary
 
 templates/                  generated file content grouped by ownership
 ├── base/
@@ -85,10 +86,10 @@ when those templates always change and validate together.
 
 When adding an option:
 
-1. Add its default and validator to `generator/validator.mjs`.
+1. Add its default and validator to `generator/validator.ts`.
 2. Add explicit conflict rules only for combinations that cannot produce a
    correct application. Do not silently rewrite user intent.
-3. Add dependency ownership to `generator/package-json.mjs`; runtime packages
+3. Add dependency ownership to `generator/package-json.ts`; runtime packages
    belong in `dependencies`, while build and test tools belong in
    `devDependencies`.
 4. Add capability templates without filesystem side effects.

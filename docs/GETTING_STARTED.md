@@ -2,8 +2,8 @@
 
 ## Prerequisites
 
-- Use Node.js `22.13` or newer for this repository’s tooling. Generated
-  projects declare their own supported Node.js versions.
+- Use Node.js `22.22.2` or newer (or Node.js `24.15.0+`) for this repository’s
+  tooling. Generated projects declare matching supported Node.js versions.
 - npm available on `PATH` to install this repository from its committed
   `package-lock.json`.
 - pnpm available on `PATH` for the primary generated-application workflow.
