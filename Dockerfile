@@ -10,4 +10,4 @@ COPY generator ./generator
 COPY templates ./templates
 
 USER node
-ENTRYPOINT ["node", "bin/create-react-template.mjs"]
+ENTRYPOINT ["node", "bin/create-react-template.ts"]

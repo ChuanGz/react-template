@@ -60,12 +60,11 @@ flowchart TD
 Validation failures stop generation before output is written. The generator
 does not install packages or execute generated-project checks automatically.
 
-### Why the generator uses `.mjs`
+### Why the generator uses strict TypeScript (`.ts`)
 
-- Native ES modules run directly in supported Node.js versions.
-- No generator compilation step is required.
-- No TypeScript runtime or loader dependency is required.
-- The format keeps scripting and code-generation entry points explicit.
+- Native ES modules with erasable TypeScript syntax run directly in supported Node.js versions (`22 >=22.22.2` and `24 >=24.15.0`).
+- No generator compilation step or runtime loader dependency is required.
+- Strict compiler settings (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `erasableSyntaxOnly`) and zero-assertion ESLint rules enforce end-to-end type narrowing and exhaustive capability handling.
 
 ### Example output
 

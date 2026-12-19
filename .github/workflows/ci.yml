@@ -18,6 +18,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
       - name: Lint
         run: npm run lint
       - name: Test
@@ -45,7 +47,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Generate ${{ matrix.name }} project
-        run: node bin/create-react-template.mjs generated ${{ matrix.args }}
+        run: node bin/create-react-template.ts generated ${{ matrix.args }}
       - working-directory: generated
         run: npm install --ignore-scripts --no-audit --no-fund
       - working-directory: generated
