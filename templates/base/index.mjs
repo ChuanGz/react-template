@@ -18,7 +18,7 @@ export function createBaseFilePlan(target, o) {
       private: true,
       version: '0.0.0',
       type: 'module',
-      engines: { node: '^20.19.0 || >=22.13.0' },
+      engines: { node: '^22.22.2 || >=24.15.0' },
       scripts: {
         dev: 'vite',
         typecheck: 'tsc --noEmit',

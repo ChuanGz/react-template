@@ -1,8 +1,8 @@
 // API capability templates and dependency contribution.
 export function addApiDependencies(dependencies, o) {
-  if (o.mockApi) dependencies.msw = '^2.7.0'
-  if (o.envValidation) dependencies.zod = '^4.3.6'
-  if (o.query) dependencies['@tanstack/react-query'] = '^5.101.2'
+  if (o.mockApi) dependencies.msw = '^3.0.12'
+  if (o.envValidation) dependencies.zod = '^4.6.7'
+  if (o.query) dependencies['@tanstack/react-query'] = '^5.108.9'
 }
 
 export function addApiCapabilityFiles(files, o) {

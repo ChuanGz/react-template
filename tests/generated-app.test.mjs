@@ -15,8 +15,8 @@ test('generated application manifest matches selected capabilities', () => {
   const manifest = JSON.parse(files.get('package.json'))
 
   assert.equal(manifest.name, 'my-app')
-  assert.equal(manifest.dependencies['react-hook-form'], '^7.80.0')
-  assert.equal(manifest.dependencies.recharts, '^3.9.0')
+  assert.equal(manifest.dependencies['react-hook-form'], '^7.94.0')
+  assert.equal(manifest.dependencies.recharts, '^3.11.3')
   assert.equal(manifest.dependencies['@tanstack/react-table'], undefined)
   assert.equal(manifest.dependencies.i18next, undefined)
   assert.ok(files.has('src/components/ExampleForm.tsx'))
