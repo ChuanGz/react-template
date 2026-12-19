@@ -2,8 +2,8 @@
 export function addTailwindDependencies(devDependencies, options) {
   if (!options.tailwind) return
   Object.assign(devDependencies, {
-    tailwindcss: '^4.3.1',
-    '@tailwindcss/vite': '^4.3.1',
+    tailwindcss: '^4.3.5',
+    '@tailwindcss/vite': '^4.3.5',
   })
 }
 

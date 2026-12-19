@@ -1,6 +1,6 @@
 // Router template fragments and dependency contribution.
 export function addRouterDependencies(dependencies, options) {
-  if (options.router) dependencies['react-router-dom'] = '^7.18.0'
+  if (options.router) dependencies['react-router-dom'] = '^7.18.8'
 }
 
 export function routerBootstrapImports(options) {

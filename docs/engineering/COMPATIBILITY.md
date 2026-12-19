@@ -16,8 +16,8 @@ generated output or CI still references the previous contract.
 ### Update React or React DOM
 
 React and React DOM must use the same major and minor version, for example
-`19.2.x` with `19.2.x`. Do not combine version lines such as React `19.2.x` with
-React DOM `19.1.x`. Patch versions may differ only when both packages declare
+`19.3.x` with `19.3.x`. Do not combine version lines such as React `19.3.x` with
+React DOM `19.2.x`. Patch versions may differ only when both packages declare
 that combination compatible and the generated-project matrix passes.
 
 ### Add, rename, or remove an option
@@ -43,11 +43,11 @@ the new default in a major template release.
 
 ## Support matrix
 
-| Technology | Supported versions                   | Policy                                                       |
-| ---------- | ------------------------------------ | ------------------------------------------------------------ |
-| Node.js    | `20 >=20.19`, `22 >=22.13`, and `24` | Even-numbered maintained LTS lines only. CI uses Node.js 24. |
-| React      | `19.2.x`                             | Current supported and default line.                          |
-| React DOM  | `19.2.x`                             | Must remain major/minor aligned with React.                  |
+| Technology | Supported versions                | Policy                                                       |
+| ---------- | --------------------------------- | ------------------------------------------------------------ |
+| Node.js    | `22 >=22.22.2` and `24 >=24.15.0` | Even-numbered maintained LTS lines only. CI uses Node.js 24. |
+| React      | `19.3.x`                          | Current supported and default line.                          |
+| React DOM  | `19.3.x`                          | Must remain major/minor aligned with React.                  |
 
 Odd-numbered Node.js releases and Node.js versions below the listed floors are
 **Not Supported**. Generated package manifests declare the runtime floor; this

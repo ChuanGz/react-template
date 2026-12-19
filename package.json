@@ -17,12 +17,12 @@
     "quality": "npm run lint && npm run format:check && npm run docs:lint && npm run docs:links && npm test"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.12.1",
-    "@playwright/test": "1.61.1",
-    "eslint": "10.6.0",
-    "globals": "17.7.0",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
     "markdownlint-cli2": "0.25.0",
-    "prettier": "3.9.1"
+    "prettier": "3.10.3"
   },
   "engines": {
     "node": ">=22.13.0"
