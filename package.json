@@ -4,27 +4,32 @@
   "private": true,
   "type": "module",
   "bin": {
-    "create-react-template": "bin/create-react-template.mjs"
+    "create-react-template": "bin/create-react-template.ts"
   },
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "generate": "node bin/create-react-template.mjs",
+    "test": "node --test tests/*.test.ts",
+    "generate": "node bin/create-react-template.ts",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "docs:lint": "markdownlint-cli2 \"**/*.md\" \"#node_modules/**\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "docs:links": "node scripts/check-links.mjs",
-    "quality": "npm run lint && npm run format:check && npm run docs:lint && npm run docs:links && npm test"
+    "docs:links": "node scripts/check-links.ts",
+    "quality": "npm run typecheck && npm run lint && npm run format:check && npm run docs:lint && npm run docs:links && npm test"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
     "eslint": "10.17.0",
     "globals": "17.15.0",
+    "jiti": "2.7.0",
     "markdownlint-cli2": "0.25.0",
-    "prettier": "3.10.3"
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
   },
   "engines": {
-    "node": ">=22.13.0"
+    "node": "^22.22.2 || >=24.15.0"
   }
 }

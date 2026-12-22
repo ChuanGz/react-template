@@ -25,7 +25,7 @@ jobs:
         run: test "${GITHUB_REF_NAME}" = "v$(node -p "require('./package.json').version")"
       - run: npm run quality
       - name: Generate release fixture
-        run: node bin/create-react-template.mjs generated --testing=component
+        run: node bin/create-react-template.ts generated --testing=component
       - working-directory: generated
         run: npm install --ignore-scripts --no-audit --no-fund
       - working-directory: generated
